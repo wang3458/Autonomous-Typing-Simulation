@@ -2,7 +2,7 @@
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/nasa/protos/Sojourner.proto"
+EXTERNPROTO "/home/david-wang/Desktop/CS 580/Autonomous Typing Simulation/worlds/protos/Sojourner.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/rocks/protos/Rock.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Soil.proto"
 
@@ -81,6 +81,7 @@ DEF FLAG Solid {
 Sojourner {
   translation 0 0 0.1088
   rotation 0 0 1 -1.5707953071795862
+  controller "sojourner_py"
 }
 Rock {
   translation -0.9251 -1.0081 -0.0885
