@@ -5,6 +5,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "protos/Sojourner.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/rocks/protos/Rock.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Soil.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
 
 WorldInfo {
   info [
@@ -25,8 +26,8 @@ WorldInfo {
 }
 Viewpoint {
   fieldOfView 0.895398
-  orientation -0.11858990474023445 -0.0073254046005406534 0.9929162970468056 3.5898698387739088
-  position 1.850922265185174 0.9108156820905549 0.7339358941103481
+  orientation -0.16736339757975685 -0.09885426578280027 0.9809267695843069 4.435918058631486
+  position 1.1128776748198705 3.8224198631620645 1.4491058160578505
   near 0.1
   follow "Sojourner"
 }
@@ -79,9 +80,118 @@ DEF FLAG Solid {
   name "flag"
 }
 Sojourner {
+  hidden position_2_0 -1.227036943919425e-05
+  hidden rotation_3 0 0 -1 1.227038016327115e-05
+  hidden position_3_0 -0.933985810167342
+  hidden rotation_4 0 1 0 0.636810189832658
+  hidden position_4_0 1.7530048442282524
+  hidden rotation_5 0 1 0 1.7530048442282522
+  hidden position_5_0 -2.3889993557539655
+  hidden rotation_6 0 -1 0 0.8182033557539655
+  hidden position_6_0 -1.5709999981057878
+  hidden rotation_7 0 0 -1 1.570999998105788
+  hidden position_7_0 1.0279999999999045
+  hidden rotation_8 0 1 0 1.0279999999999045
   translation 0 0 0.1088
   rotation 0 0 1 -1.5707953071795862
   controller "sojourner_py"
+  extensionSlot [
+    DEF COUNTERWEIGHT Solid {
+      translation -0.29 0 0.12
+      children [
+        DEF COUNTERWEIGHT_SHAPE Shape {
+          appearance PBRAppearance {
+            baseColor 0.3 0.3 0.3
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.08 0.3 0.06
+          }
+        }
+      ]
+      name "counterweight"
+      boundingObject USE COUNTERWEIGHT_SHAPE
+      physics Physics {
+        density -1
+        mass 10
+      }
+    }
+    UR5e {
+      translation 0 0 0.09
+      controller "ur5e_controller"
+      supervisor TRUE
+      staticBase FALSE
+      toolSlot [
+        DEF STYLUS Solid {
+          children [
+            DEF STYLUS_SHAFT Pose {
+              translation 0 0.04 0
+              rotation 1 0 0 1.5708
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.7 0.7 0.7
+                    roughness 0.3
+                    metalness 1
+                  }
+                  geometry Cylinder {
+                    height 0.08
+                    radius 0.008
+                  }
+                }
+              ]
+            }
+            DEF FINGERTIP TouchSensor {
+              translation 0 0.08 0
+              children [
+                DEF FINGERTIP_SHAPE Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.1 0.1 0.1
+                    roughness 1
+                    metalness 0
+                  }
+                  geometry Sphere {
+                    radius 0.01
+                    subdivision 2
+                  }
+                }
+              ]
+              name "fingertip"
+              boundingObject USE FINGERTIP_SHAPE
+              physics Physics {
+                density -1
+                mass 0.01
+              }
+            }
+          ]
+          name "stylus"
+          boundingObject USE STYLUS_SHAFT
+          physics Physics {
+            density -1
+            mass 0.05
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF ROBOTCOMMAND Pose {
+  translation 0 0 1
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          emissiveColor 0.6 0 0
+          specularColor 0.6 0 0
+        }
+      }
+      geometry Sphere {
+        radius 0.02
+      }
+      isPickable FALSE
+    }
+  ]
 }
 Rock {
   translation -0.9251 -1.0081 -0.0885

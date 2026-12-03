@@ -243,6 +243,7 @@ PROTO Sojourner [
         device [
           RotationalMotor {
             name "BackLeftBogie"
+            maxTorque 50
             minPosition -1
           }
         ]
@@ -568,6 +569,7 @@ PROTO Sojourner [
         device [
           RotationalMotor {
             name "FrontLeftBogie"
+            maxTorque 50
           }
         ]
         endPoint Solid {
@@ -761,6 +763,7 @@ PROTO Sojourner [
         device [
           RotationalMotor {
             name "BackRightBogie"
+            maxTorque 50
             minPosition -1
           }
         ]
@@ -1072,6 +1075,7 @@ PROTO Sojourner [
         device [
           RotationalMotor {
             name "FrontRightBogie"
+            maxTorque 50
           }
         ]
         endPoint Solid {
