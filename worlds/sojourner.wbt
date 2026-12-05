@@ -259,7 +259,7 @@ Rock {
   color 0.9 0.4 0.3
 }
 DEF KEYBOARD Solid {
-  translation 0.0623 -0.692 0.4
+  translation 0.03 -0.692 0.4
   rotation 1 0 0 -1.5708
   children [
     Transform {
