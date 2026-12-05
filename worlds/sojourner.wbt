@@ -80,18 +80,18 @@ DEF FLAG Solid {
   name "flag"
 }
 Sojourner {
-  hidden position_2_0 -1.227036943919425e-05
-  hidden rotation_3 0 0 -1 1.227038016327115e-05
-  hidden position_3_0 -0.933985810167342
-  hidden rotation_4 0 1 0 0.636810189832658
-  hidden position_4_0 1.7530048442282524
-  hidden rotation_5 0 1 0 1.7530048442282522
-  hidden position_5_0 -2.3889993557539655
-  hidden rotation_6 0 -1 0 0.8182033557539655
-  hidden position_6_0 -1.5709999981057878
-  hidden rotation_7 0 0 -1 1.570999998105788
-  hidden position_7_0 1.0279999999999045
-  hidden rotation_8 0 1 0 1.0279999999999045
+  hidden position_2_0 -0.020999695277233017
+  hidden rotation_3 0 0 -1 0.020999695277232347
+  hidden position_3_0 -2.013002017754392
+  hidden rotation_4 0 -1 0 0.44220601775439194
+  hidden position_4_0 2.537005556344564
+  hidden rotation_5 0 1 0 2.537005556344564
+  hidden position_5_0 -3.6659998927147184
+  hidden rotation_6 0 -1 0 2.0952038927147183
+  hidden position_6_0 -1.5499999991889928
+  hidden rotation_7 0 0 -1 1.5499999991889928
+  hidden position_7_0 1.5709999999999997
+  hidden rotation_8 0 0.9999999999999999 0 1.571
   translation 0 0 0.1088
   rotation 0 0 1 -1.5707953071795862
   controller "sojourner_py"
@@ -172,6 +172,33 @@ Sojourner {
             mass 0.05
           }
         }
+        # Wrist camera on top of the flange, looking along the stylus (+y here;
+        # -x is up when the stylus points forward), tilted 15 deg down so the
+        # stylus tip is in the lower part of the image.
+        DEF WRIST_CAMERA Camera {
+          translation -0.045 0.001 0
+          rotation -0.677 -0.5204 0.5204 1.9514
+          name "wrist_camera"
+          fieldOfView 1.2
+          width 640
+          height 360
+          near 0.005
+        }
+        # Camera housing just behind the lens (visual only)
+        Pose {
+          translation -0.045 -0.006 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.1 0.1 0.1
+                roughness 0.5
+              }
+              geometry Box {
+                size 0.025 0.012 0.03
+              }
+            }
+          ]
+        }
       ]
     }
   ]
@@ -187,7 +214,7 @@ DEF ROBOTCOMMAND Pose {
         }
       }
       geometry Sphere {
-        radius 0.02
+        radius 0.006
       }
       isPickable FALSE
     }
@@ -231,8 +258,8 @@ Rock {
   name "rock (5)"
   color 0.9 0.4 0.3
 }
-Solid {
-  translation 0 -1 0.5
+DEF KEYBOARD Solid {
+  translation 0.03 -0.692 0.4
   rotation 1 0 0 -1.5708
   children [
     Transform {
@@ -246,6 +273,7 @@ Solid {
       ]
     }
   ]
+  name "keyboard"
 }
 DEF GROUND Solid {
   translation -799 639 38.9
